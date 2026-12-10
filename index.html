@@ -365,7 +365,10 @@
      On hover/focus the panel slides up and out to reveal the cover, the
      category label drops in from the top, the big number rises over the
      image, and the extra-info bar expands from the bottom with a bounce. */
-  .projects{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--section-surface)}
+  /* Projects + Contact only: flat solid background, lifted above the fixed
+     scanline overlay (z-index 80) so no line texture crosses the project
+     photos or the white contact frame. Other sections keep the texture. */
+  .projects{position:relative;z-index:82;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0A060D}
   .category-jump{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:44px;align-items:center}
   .category-jump .micro{color:var(--muted);margin-right:6px}
   .jump-link{display:inline-flex;align-items:center;min-height:46px;padding:9px 18px;
@@ -387,10 +390,10 @@
     letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
   .project-group-head .group-count b{color:var(--accent,#FF65F4);font-weight:800}
 
-  .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .project-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 
   .project{--theme:#822AB5;--theme-ink:#FFFFFF;
-    position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;overflow:hidden;
+    position:relative;display:block;width:100%;aspect-ratio:1/1;padding:0;overflow:hidden;
     border:1px solid rgba(130,42,181,.65);border-radius:0;color:#FFFFFF;text-align:left;cursor:pointer;
     background:#160A24;box-shadow:0 16px 34px rgba(0,0,0,.38)}
   .project.tone-1{--theme:#822AB5;--theme-ink:#FFFFFF}
@@ -414,30 +417,30 @@
 
   /* category label: slides down from the top on hover/focus */
   .project .genre{position:absolute;left:0;right:0;top:0;z-index:6;pointer-events:none;
-    min-height:44px;padding:13px 18px;background:rgba(10,6,13,.58);color:#FFFFFF;
-    font-family:var(--font-body);font-size:11px;font-weight:800;letter-spacing:.22em;
+    min-height:38px;padding:11px 14px;background:rgba(10,6,13,.58);color:#FFFFFF;
+    font-family:var(--font-body);font-size:10px;font-weight:800;letter-spacing:.18em;
     text-transform:uppercase;transform:translateY(-102%);
     transition:transform .32s cubic-bezier(.22,.61,.36,1) .16s}
-  .project[data-cat="web"] .genre{padding-right:132px}
-  .project.has-link .genre{padding-right:158px}
+  .project[data-cat="web"] .genre{padding-right:106px}
+  .project.has-link .genre{padding-right:140px}
 
   /* resting panel: number, title, subtitle over a thick theme bar */
   .project .main-inform{position:absolute;left:0;right:0;top:0;bottom:0;z-index:3;pointer-events:none;
-    background:rgba(10,6,13,.68);border-bottom:34px solid var(--theme);
+    background:rgba(10,6,13,.68);border-bottom:26px solid var(--theme);
     transition:transform .52s cubic-bezier(.17,.84,.44,1),border-bottom-width .38s cubic-bezier(.39,.58,.57,1) .1s}
-  .project .main-inner{position:absolute;left:20px;right:20px;bottom:22px;
-    display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+  .project .main-inner{position:absolute;left:16px;right:16px;bottom:16px;
+    display:flex;flex-direction:column;align-items:flex-start;gap:4px;
     transition:transform .45s cubic-bezier(.17,.84,.44,1),opacity .3s ease}
-  .project .hours{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,3.4vw,48px);
+  .project .hours{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,2.6vw,38px);
     line-height:1;color:#FFFFFF;text-shadow:0 3px 0 rgba(10,6,13,.55),0 0 22px var(--theme)}
   .project .ptitle{font-family:var(--font-display);font-weight:400;
-    font-size:clamp(19px,2vw,27px);line-height:1.12;text-transform:uppercase;color:#FFFFFF;
+    font-size:clamp(16px,1.6vw,21px);line-height:1.12;text-transform:uppercase;color:#FFFFFF;
     text-shadow:0 2px 12px rgba(10,6,13,.55)}
-  .project .subtitle{font-weight:600;font-size:14px;line-height:1.35;color:rgba(255,255,255,.82)}
+  .project .subtitle{font-weight:600;font-size:12.5px;line-height:1.35;color:rgba(255,255,255,.82)}
 
   /* big number rises over the revealed cover */
-  .project .big-hours{position:absolute;left:20px;bottom:104px;z-index:4;pointer-events:none;
-    font-family:var(--font-display);font-weight:400;font-size:clamp(40px,4vw,58px);line-height:1;
+  .project .big-hours{position:absolute;left:16px;bottom:88px;z-index:4;pointer-events:none;
+    font-family:var(--font-display);font-weight:400;font-size:clamp(34px,3.2vw,46px);line-height:1;
     color:#FFFFFF;text-shadow:0 3px 0 rgba(10,6,13,.6),0 0 24px rgba(10,6,13,.65);
     opacity:0;transform:translateY(46px);
     transition:transform .42s cubic-bezier(.17,.84,.44,1) .1s,opacity .3s ease .1s}
@@ -446,25 +449,30 @@
   .project .extra-inform{position:absolute;left:0;right:0;bottom:0;z-index:5;height:0;
     overflow:hidden;background:var(--theme);color:var(--theme-ink);pointer-events:none;
     border-top:0 solid #FFFFFF;transition:height .5s cubic-bezier(.17,.84,.44,1)}
-  .project .extra-inner{position:absolute;left:0;right:0;bottom:0;min-height:96px;
-    padding:15px 20px 17px;display:flex;align-items:center;gap:16px;
-    transform:translateY(72px);transition:transform .5s cubic-bezier(.17,.84,.44,1) .08s}
+  .project .extra-inner{position:absolute;left:0;right:0;bottom:0;min-height:80px;
+    padding:12px 16px 14px;display:flex;align-items:center;gap:12px;
+    transform:translateY(64px);transition:transform .5s cubic-bezier(.17,.84,.44,1) .08s}
+  /* cards with an external link stack title over the pill in the small square */
+  .project[data-cat="web"] .extra-inner,.project.has-link .extra-inner{min-height:116px;
+    flex-direction:column;align-items:flex-start;justify-content:center;gap:9px}
+  .project[data-cat="web"] .big-hours,.project.has-link .big-hours{bottom:124px}
   .project .extra-text{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
-  .project .extra-title{font-family:var(--font-display);font-weight:400;font-size:17px;
+  .project[data-cat="web"] .extra-text,.project.has-link .extra-text{flex:none}
+  .project .extra-title{font-family:var(--font-display);font-weight:400;font-size:15px;
     line-height:1.15;text-transform:uppercase}
-  .project .extra-sub{font-size:13px;font-weight:600;line-height:1.35;opacity:.78}
+  .project .extra-sub{font-size:12px;font-weight:600;line-height:1.35;opacity:.78}
 
   /* GitHub links on web cards: at rest (touch), and in the extra bar */
-  .proj-link{display:inline-flex;align-items:center;min-height:42px;flex:none;
-    padding:7px 15px;background:transparent;clip-path:var(--cut-sm);
-    font-family:var(--font-display);font-weight:400;font-size:11px;letter-spacing:.05em;
+  .proj-link{display:inline-flex;align-items:center;min-height:38px;flex:none;
+    padding:6px 12px;background:transparent;clip-path:var(--cut-sm);
+    font-family:var(--font-display);font-weight:400;font-size:10px;letter-spacing:.05em;
     text-transform:uppercase;text-decoration:none;
     transition:background .15s ease,color .15s ease}
-  .project .main-link{position:absolute;top:8px;right:12px;z-index:7;min-height:34px;
+  .project .main-link{position:absolute;top:7px;right:9px;z-index:7;min-height:32px;
     color:#FFFFFF;border:1.5px solid rgba(255,255,255,.85);background:rgba(10,6,13,.45)}
   .project .main-link:hover{background:#FFED51;border-color:#FFED51;color:#0A060D}
   .project .extra-link{color:var(--theme-ink);border:1.5px solid var(--theme-ink);
-    min-height:40px;pointer-events:auto}
+    min-height:36px;pointer-events:auto}
   .project .extra-link:hover{background:var(--theme-ink);color:var(--theme)}
 
   /* hover/focus state (focus rules first so keyboard focus works everywhere) */
@@ -473,7 +481,8 @@
   .project:focus-within .main-inform{transform:translateY(-102%);border-bottom-width:0}
   .project:focus-within .main-inner{transform:translateY(-34px);opacity:0}
   .project:focus-within .big-hours{opacity:1;transform:none}
-  .project:focus-within .extra-inform{height:96px;animation:border-bounce .5s ease}
+  .project:focus-within .extra-inform{height:80px;animation:border-bounce .5s ease}
+  .project[data-cat="web"]:focus-within .extra-inform,.project.has-link:focus-within .extra-inform{height:116px}
   .project:focus-within .extra-inner{transform:none}
   @media (hover:hover) and (pointer:fine){
     .project:hover .cover{transform:translateY(-24px)}
@@ -481,7 +490,8 @@
     .project:hover .main-inform{transform:translateY(-102%);border-bottom-width:0}
     .project:hover .main-inner{transform:translateY(-34px);opacity:0}
     .project:hover .big-hours{opacity:1;transform:none}
-    .project:hover .extra-inform{height:96px;animation:border-bounce .5s ease}
+    .project:hover .extra-inform{height:80px;animation:border-bounce .5s ease}
+    .project[data-cat="web"]:hover .extra-inform,.project.has-link:hover .extra-inform{height:116px}
     .project:hover .extra-inner{transform:none}
   }
   /* touch: category stays readable at rest; tap opens the lightbox */
@@ -530,7 +540,7 @@
   #education{border-top:3px solid #FFED51;background:var(--section-surface)}
 
   /* ---------- contact : guide layout inside sci-fi HUD frame ---------- */
-  .contact{background:var(--section-surface);border-top:6px solid #822AB5;padding:84px 0}
+  .contact{position:relative;z-index:82;background:#0A060D;border-top:6px solid #822AB5;padding:84px 0}
   .hud-frame{position:relative;background:#0A060D;padding:3px;
     clip-path:polygon(30px 0,calc(100% - 30px) 0,100% 30px,100% calc(100% - 30px),calc(100% - 30px) 100%,30px 100%,0 calc(100% - 30px),0 30px);
     filter:drop-shadow(0 20px 36px rgba(10,6,13,.30))}
@@ -646,10 +656,15 @@
     .skill-visual{height:156px}
     .skill-body{padding:22px 20px 24px}
   }
+  @media (max-width:1020px){
+    .project-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+  }
   @media (max-width:900px){
     .head{grid-template-columns:auto 1fr}
     .head .side{grid-column:2;max-width:32rem}
-    .project-grid{grid-template-columns:repeat(2,1fr);gap:18px}
+  }
+  @media (max-width:760px){
+    .project-grid{grid-template-columns:repeat(2,1fr);gap:12px}
   }
   @media (max-width:600px){
     .wrap{width:calc(100% - 32px)}
