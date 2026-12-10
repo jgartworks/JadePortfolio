@@ -278,24 +278,86 @@
   .head .vert{position:absolute;right:-6px;top:-30px;writing-mode:vertical-rl;font-family:var(--font-body);
     font-size:10px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--line)}
 
-  /* ---------- skills : columns grid ---------- */
-  .tech-grid{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .tech{padding:26px 22px 34px;border-left:1px solid var(--line-dim);position:relative;background:rgba(10,6,13,.45)}
-  .tech:first-child{border-left:0}
-  .tech:nth-child(odd){background:rgba(77,17,245,.55)}
-  .tech .tno{font-family:var(--font-body);font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--pink)}
-  .tech .px-icon{display:block;margin:16px 0 14px}
-  .tech:nth-child(1) .px-icon{color:var(--green)} .tech:nth-child(2) .px-icon{color:var(--pink)}
-  .tech:nth-child(3) .px-icon{color:#FEFDA4} .tech:nth-child(4) .px-icon{color:var(--green)}
-  .tech:nth-child(5) .px-icon{color:var(--pink-soft)}
-  .tech h3{font-size:19px;line-height:1.15;margin-bottom:18px;min-height:46px}
-  .tech ul{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-weight:600;font-size:15.5px}
-  .tech li{display:flex;gap:11px;align-items:center;color:var(--text)}
-  .tech li::before{content:"";width:7px;height:7px;flex:none;background:var(--pink);box-shadow:0 0 7px rgba(255,101,244,.85)}
-  .tech:nth-child(2) li::before{background:var(--green);box-shadow:0 0 7px rgba(255,237,81,.85)}
-  .tech:nth-child(3) li::before{background:#F95BF6;box-shadow:0 0 7px rgba(249,91,246,.9)}
-  .tech:nth-child(4) li::before{background:var(--green);box-shadow:0 0 7px rgba(255,237,81,.85)}
-  .tech .foot-note{margin-top:22px;color:var(--muted)}
+  /* ---------- skills : cyberpunk feature cards ----------
+     Card anatomy (tinted visual zone / title + "+" / list / count pill)
+     skinned with the streetwear-tech label language: clipped corners,
+     hazard stripes, barcodes, crosshairs, micro-labels, ghost numbers. */
+  .skill-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+  .skill-card{--tone:#822AB5;--tone-2:#4D11F5;--accent:#FFED51;--pill-ink:#FFFFFF;
+    position:relative;flex:0 1 calc((100% - 44px)/3);display:flex;flex-direction:column;overflow:hidden;
+    background:linear-gradient(165deg,color-mix(in srgb,var(--tone) 26%,#0A060D),#0A060D 58%);
+    border:1px solid color-mix(in srgb,var(--tone) 72%,transparent);
+    clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));
+    transition:transform .25s ease,border-color .25s ease}
+  .skill-card.tone-1{--tone:#822AB5;--tone-2:#4D11F5;--accent:#FFED51;--pill-ink:#FFFFFF}
+  .skill-card.tone-2{--tone:#FF65F4;--tone-2:#822AB5;--accent:#FFED51;--pill-ink:#0A060D}
+  .skill-card.tone-3{--tone:#2B0CD6;--tone-2:#6D28B8;--accent:#FF65F4;--pill-ink:#FFFFFF}
+  .skill-card.tone-4{--tone:#6D28B8;--tone-2:#2B0CD6;--accent:#FFED51;--pill-ink:#FFFFFF}
+  .skill-card.tone-5{--tone:#F95BF6;--tone-2:#FF65F4;--accent:#FFED51;--pill-ink:#0A060D}
+  /* HUD corner ticks */
+  .skill-card::before,.skill-card::after{content:"";position:absolute;width:20px;height:20px;z-index:5;pointer-events:none}
+  .skill-card::before{top:7px;left:7px;border-top:2px solid var(--accent);border-left:2px solid var(--accent)}
+  .skill-card::after{bottom:7px;right:7px;border-bottom:2px solid var(--tone);border-right:2px solid var(--tone)}
+  .skill-visual{position:relative;flex:none;height:172px;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    background:
+      radial-gradient(circle,rgba(255,255,255,.20) 1px,transparent 1.6px) 0 0/20px 20px,
+      linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/40px 40px,
+      linear-gradient(140deg,color-mix(in srgb,var(--tone) 82%,#0A060D),color-mix(in srgb,var(--tone-2) 62%,#0A060D))}
+  /* circuit traces running off the motif */
+  .skill-visual::before{content:"";position:absolute;left:0;bottom:26px;width:34%;height:26px;opacity:.75;
+    border-top:1.5px solid var(--accent);border-right:1.5px solid var(--accent);
+    clip-path:polygon(0 0,72% 0,100% 100%,0 100%)}
+  .skill-visual::after{content:"";position:absolute;right:0;top:30px;width:30%;height:22px;opacity:.6;
+    border-bottom:1.5px solid rgba(255,255,255,.8);border-left:1.5px solid rgba(255,255,255,.8);
+    clip-path:polygon(28% 0,100% 0,100% 100%,0 100%)}
+  .skill-ghost{position:absolute;right:12px;bottom:16px;z-index:1;font-family:var(--font-display);
+    font-size:64px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.38);pointer-events:none}
+  .skill-sys{position:absolute;top:14px;left:36px;z-index:3;font-size:10px;font-weight:800;
+    letter-spacing:.2em;text-transform:uppercase;color:#FFFFFF}
+  .skill-sys b{color:var(--accent);font-weight:800}
+  .skill-barcode{position:absolute;top:12px;right:36px;z-index:3;width:58px;height:20px;opacity:.92;
+    background:repeating-linear-gradient(90deg,#FFFFFF 0 2px,transparent 2px 5px,#FFFFFF 5px 6px,transparent 6px 11px,#FFFFFF 11px 15px,transparent 15px 18px,#FFFFFF 18px 19px,transparent 19px 24px)}
+  .skill-cross{position:absolute;z-index:3;font-size:15px;font-weight:800;line-height:1;color:var(--accent);pointer-events:none}
+  .skill-cross.c-bl{left:16px;bottom:24px}
+  .skill-cross.c-tr{right:16px;top:44px;color:rgba(255,255,255,.85)}
+  .skill-motif{position:relative;z-index:2;width:92px;height:92px;color:#FFFFFF;
+    filter:drop-shadow(0 0 14px rgba(10,6,13,.45));transition:transform .3s ease,filter .3s ease}
+  .skill-motif .motif-dot{fill:var(--accent);stroke:none}
+  .skill-motif .motif-fill{fill:color-mix(in srgb,var(--tone) 45%,transparent)}
+  .skill-hazard{position:absolute;left:0;right:0;bottom:0;z-index:4;height:10px;
+    background:repeating-linear-gradient(45deg,var(--accent) 0 12px,#0A060D 12px 24px);
+    transition:filter .25s ease}
+  .skill-body{flex:1;display:flex;flex-direction:column;padding:24px 24px 26px}
+  .skill-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+  .skill-body h3{font-size:22px;line-height:1.12;color:#FFFFFF}
+  .skill-plus{flex:none;font-family:var(--font-display);font-size:22px;line-height:1;color:var(--accent);
+    text-shadow:0 0 12px color-mix(in srgb,var(--accent) 65%,transparent)}
+  .skill-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;
+    gap:11px 16px;font-weight:600;font-size:15.5px}
+  .skill-list li{display:flex;gap:10px;align-items:center;color:var(--text);min-width:0}
+  .skill-list li::before{content:"";width:7px;height:7px;flex:none;background:var(--tone);
+    box-shadow:0 0 8px color-mix(in srgb,var(--tone) 85%,transparent)}
+  .skill-card.tone-2 .skill-list li::before,.skill-card.tone-5 .skill-list li::before{background:var(--accent);
+    box-shadow:0 0 8px rgba(255,237,81,.85)}
+  .skill-foot{margin-top:auto;padding-top:24px;display:flex;align-items:center;
+    justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .skill-pill{display:inline-flex;align-items:center;min-height:38px;padding:8px 20px;border-radius:999px;
+    background:var(--tone);color:var(--pill-ink);font-family:var(--font-display);font-size:11px;
+    letter-spacing:.08em;text-transform:uppercase}
+  .skill-micro{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  @media (hover:hover) and (pointer:fine){
+    .skill-card:hover{transform:translateY(-6px);border-color:var(--accent)}
+    .skill-card:hover .skill-motif{transform:scale(1.07) rotate(-2deg);
+      filter:drop-shadow(0 0 20px color-mix(in srgb,var(--accent) 70%,transparent))}
+    .skill-card:hover .skill-hazard{filter:brightness(1.25)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .skill-card,.skill-motif,.skill-hazard{transition:none}
+    .skill-card:hover{transform:none}
+    .skill-card:hover .skill-motif{transform:none}
+  }
 
   /* ---------- projects : grouped by category, Movie Blocks cards ----------
      At rest a dark translucent panel covers the image with the project
@@ -572,9 +634,12 @@
   html.js .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
 
   @media (max-width:1080px){
-    .tech-grid{grid-template-columns:repeat(3,1fr)}
-    .tech:nth-child(4){border-left:0}
-    .tech{border-bottom:1px solid var(--line-dim)}
+    .skill-card{flex-basis:calc((100% - 22px)/2)}
+  }
+  @media (max-width:680px){
+    .skill-card{flex-basis:100%}
+    .skill-visual{height:156px}
+    .skill-body{padding:22px 20px 24px}
   }
   @media (max-width:900px){
     .head{grid-template-columns:auto 1fr}
@@ -584,15 +649,9 @@
   @media (max-width:600px){
     .wrap{width:calc(100% - 32px)}
     section{padding:56px 0}
-    .tech-wide ul{grid-template-columns:1fr 1fr}
     .head{gap:18px;margin-bottom:36px}
     .head .index{font-size:44px}
     .head h2{font-size:clamp(34px,10.5vw,44px)}
-    .tech-grid{grid-template-columns:1fr 1fr}
-    .tech{border-left:0;border-bottom:1px solid var(--line-dim);padding:22px 16px 28px}
-    .tech:nth-child(even){border-left:1px solid var(--line-dim)}
-    .tech h3{min-height:0;font-size:17px}
-    .tech-wide{grid-column:1/-1}
     .project-grid{grid-template-columns:1fr 1fr;gap:11px}
     .project{aspect-ratio:1/1}
     .project .genre{min-height:36px;padding:10px 12px;font-size:9px;letter-spacing:.16em}
@@ -749,42 +808,82 @@
           <span class="micro">JF—042 · Toolkit · Worldwide</span>
         </div>
       </div>
-      <div class="tech-grid">
-        <div class="tech">
-          <span class="tno">01 / CODE</span>
-          <svg class="px-icon" aria-hidden="true"><use href="#px-bolt"/></svg>
-          <h3>Languages &amp; Tools</h3>
-          <ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li><li>GitHub</li><li>VS Code</li></ul>
-          <p class="foot-note micro">Core stack</p>
-        </div>
-        <div class="tech">
-          <span class="tno">02 / DESIGN</span>
-          <svg class="px-icon" aria-hidden="true"><use href="#px-flower"/></svg>
-          <h3>Design</h3>
-          <ul><li>Figma</li><li>Canva</li><li>Affinity</li><li>Pixilart</li></ul>
-          <p class="foot-note micro">UI · Art · Pixel</p>
-        </div>
-        <div class="tech">
-          <span class="tno">03 / DATA</span>
-          <svg class="px-icon" aria-hidden="true"><use href="#px-star"/></svg>
-          <h3>Database</h3>
-          <ul><li>Supabase</li><li>PostgreSQL</li></ul>
-          <p class="foot-note micro">Backend</p>
-        </div>
-        <div class="tech">
-          <span class="tno">04 / SPACE</span>
-          <svg class="px-icon" aria-hidden="true"><use href="#px-spark"/></svg>
-          <h3>3D</h3>
-          <ul><li>SketchUp 3D</li></ul>
-          <p class="foot-note micro">Modeling</p>
-        </div>
-        <div class="tech tech-wide">
-          <span class="tno">05 / NEXT</span>
-          <svg class="px-icon" aria-hidden="true"><use href="#px-heart"/></svg>
-          <h3>Also / Exploring</h3>
-          <ul><li>Tailwind CSS</li><li>Python</li><li>Game Design</li><li>Game Development</li><li>Wireframing</li><li>Google Workspace</li><li>Microsoft Word</li><li>Microsoft PowerPoint</li></ul>
-          <p class="foot-note micro">In progress</p>
-        </div>
+      <div class="skill-grid">
+        <article class="skill-card tone-1">
+          <div class="skill-visual" aria-hidden="true">
+            <span class="skill-sys">SYS.01 <b>//</b> CODE</span>
+            <span class="skill-barcode"></span>
+            <span class="skill-cross c-bl">+</span><span class="skill-cross c-tr">+</span>
+            <span class="skill-ghost">01</span>
+            <svg class="skill-motif" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"><path d="M34 26 L14 48 L34 70"/><path d="M62 26 L82 48 L62 70"/><path d="M55 18 L41 78"/><circle class="motif-dot" cx="48" cy="48" r="4"/></svg>
+            <span class="skill-hazard"></span>
+          </div>
+          <div class="skill-body">
+            <div class="skill-title-row"><h3>Languages &amp; Tools</h3><span class="skill-plus" aria-hidden="true">+</span></div>
+            <ul class="skill-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li><li>GitHub</li><li>VS Code</li></ul>
+            <div class="skill-foot"><span class="skill-pill">6 Tools</span><span class="skill-micro">Core stack</span></div>
+          </div>
+        </article>
+        <article class="skill-card tone-2">
+          <div class="skill-visual" aria-hidden="true">
+            <span class="skill-sys">SYS.02 <b>//</b> DESIGN</span>
+            <span class="skill-barcode"></span>
+            <span class="skill-cross c-bl">+</span><span class="skill-cross c-tr">+</span>
+            <span class="skill-ghost">02</span>
+            <svg class="skill-motif" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"><path class="motif-fill" d="M48 10 L74 60 L48 86 L22 60 Z"/><circle cx="48" cy="54" r="8"/><path d="M48 62 L48 86"/><rect class="motif-dot" x="43" y="5" width="10" height="10"/><rect x="17" y="55" width="10" height="10"/><rect x="69" y="55" width="10" height="10"/></svg>
+            <span class="skill-hazard"></span>
+          </div>
+          <div class="skill-body">
+            <div class="skill-title-row"><h3>Design</h3><span class="skill-plus" aria-hidden="true">+</span></div>
+            <ul class="skill-list"><li>Figma</li><li>Canva</li><li>Affinity</li><li>Pixilart</li></ul>
+            <div class="skill-foot"><span class="skill-pill">4 Tools</span><span class="skill-micro">UI · Art · Pixel</span></div>
+          </div>
+        </article>
+        <article class="skill-card tone-3">
+          <div class="skill-visual" aria-hidden="true">
+            <span class="skill-sys">SYS.03 <b>//</b> DATA</span>
+            <span class="skill-barcode"></span>
+            <span class="skill-cross c-bl">+</span><span class="skill-cross c-tr">+</span>
+            <span class="skill-ghost">03</span>
+            <svg class="skill-motif" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"><ellipse class="motif-fill" cx="48" cy="22" rx="30" ry="12"/><path d="M18 22 L18 74 C18 80.6 31.4 86 48 86 C64.6 86 78 80.6 78 74 L78 22"/><path d="M18 48 C18 54.6 31.4 60 48 60 C64.6 60 78 54.6 78 48"/><circle class="motif-dot" cx="48" cy="22" r="4"/></svg>
+            <span class="skill-hazard"></span>
+          </div>
+          <div class="skill-body">
+            <div class="skill-title-row"><h3>Database</h3><span class="skill-plus" aria-hidden="true">+</span></div>
+            <ul class="skill-list"><li>Supabase</li><li>PostgreSQL</li></ul>
+            <div class="skill-foot"><span class="skill-pill">2 Tools</span><span class="skill-micro">Backend</span></div>
+          </div>
+        </article>
+        <article class="skill-card tone-4">
+          <div class="skill-visual" aria-hidden="true">
+            <span class="skill-sys">SYS.04 <b>//</b> SPACE</span>
+            <span class="skill-barcode"></span>
+            <span class="skill-cross c-bl">+</span><span class="skill-cross c-tr">+</span>
+            <span class="skill-ghost">04</span>
+            <svg class="skill-motif" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"><path class="motif-fill" d="M48 8 L83 28 L83 68 L48 88 L13 68 L13 28 Z"/><path d="M13 28 L48 48 L83 28"/><path d="M48 48 L48 88"/><path d="M30.5 18 L65.5 38 L65.5 78" opacity=".55"/><circle class="motif-dot" cx="48" cy="48" r="4"/></svg>
+            <span class="skill-hazard"></span>
+          </div>
+          <div class="skill-body">
+            <div class="skill-title-row"><h3>3D</h3><span class="skill-plus" aria-hidden="true">+</span></div>
+            <ul class="skill-list"><li>SketchUp 3D</li></ul>
+            <div class="skill-foot"><span class="skill-pill">1 Tool</span><span class="skill-micro">Modeling</span></div>
+          </div>
+        </article>
+        <article class="skill-card tone-5">
+          <div class="skill-visual" aria-hidden="true">
+            <span class="skill-sys">SYS.05 <b>//</b> NEXT</span>
+            <span class="skill-barcode"></span>
+            <span class="skill-cross c-bl">+</span><span class="skill-cross c-tr">+</span>
+            <span class="skill-ghost">05</span>
+            <svg class="skill-motif" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="miter"><path class="motif-fill" d="M48 6 C52 32 64 44 90 48 C64 52 52 64 48 90 C44 64 32 52 6 48 C32 44 44 32 48 6 Z"/><circle class="motif-dot" cx="48" cy="48" r="5"/><path d="M78 12 L78 26 M71 19 L85 19"/></svg>
+            <span class="skill-hazard"></span>
+          </div>
+          <div class="skill-body">
+            <div class="skill-title-row"><h3>Also / Exploring</h3><span class="skill-plus" aria-hidden="true">+</span></div>
+            <ul class="skill-list"><li>Tailwind CSS</li><li>Python</li><li>Game Design</li><li>Game Development</li><li>Wireframing</li><li>Google Workspace</li><li>Microsoft Word</li><li>Microsoft PowerPoint</li></ul>
+            <div class="skill-foot"><span class="skill-pill">8 Skills</span><span class="skill-micro">In progress</span></div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1160,7 +1259,7 @@
   viewer.addEventListener('click', function (e) { if (e.target === viewer) { viewer.close(); } });
 
   /* Scroll reveal */
-  var revealEls = document.querySelectorAll('.head, .tech, .project, .project-group-head, .edu-row');
+  var revealEls = document.querySelectorAll('.head, .skill-card, .project, .project-group-head, .edu-row');
   if (reduced || !('IntersectionObserver' in window)) {
     revealEls.forEach(function (el) { el.classList.add('reveal', 'in'); });
   } else {
