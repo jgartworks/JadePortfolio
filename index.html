@@ -481,10 +481,10 @@
      On hover/focus the panel slides up and out to reveal the cover, the
      category label drops in from the top, the big number rises over the
      image, and the extra-info bar expands from the bottom with a bounce. */
-  /* Projects + Contact only: flat solid background, lifted above the fixed
-     scanline overlay (z-index 80) so no line texture crosses the project
-     photos or the white contact frame. Other sections keep the texture. */
-  .projects{position:relative;z-index:82;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0A060D}
+  /* Projects + Contact use the same shared section surface (pink dot grid
+     + purple grid lines over #0A060D) and sit under the fixed scanline
+     overlay like the other sections, so every section matches. */
+  .projects{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--section-surface)}
   .category-filter{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:44px;align-items:center}
   .filter-chip{cursor:pointer;display:inline-flex;align-items:center;min-height:46px;padding:9px 18px;
     background:rgba(10,6,13,.7);color:var(--muted);border:1px solid var(--line);
@@ -649,7 +649,7 @@
   #education{border-top:3px solid #FFED51;background:var(--section-surface)}
 
   /* ---------- contact : guide layout inside sci-fi HUD frame ---------- */
-  .contact{position:relative;z-index:82;background:#0A060D;border-top:6px solid #822AB5;padding:84px 0}
+  .contact{position:relative;background:var(--section-surface);border-top:6px solid #822AB5;padding:84px 0}
   .hud-frame{position:relative;background:#0A060D;padding:3px;
     clip-path:polygon(30px 0,calc(100% - 30px) 0,100% 30px,100% calc(100% - 30px),calc(100% - 30px) 100%,30px 100%,0 calc(100% - 30px),0 30px);
     filter:drop-shadow(0 20px 36px rgba(10,6,13,.30))}
