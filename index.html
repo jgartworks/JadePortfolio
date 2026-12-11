@@ -33,7 +33,6 @@
   body{
     margin:0;color:var(--text);overflow-x:clip;background:var(--section-surface);
     font-family:var(--font-body);line-height:1.55;
-    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   ::selection{background:var(--pink);color:#0A060D}
   a{color:inherit}
@@ -742,15 +741,6 @@
     .form-row{grid-template-columns:1fr}
   }
 
-  footer{border-top:1px solid var(--line);background:var(--section-surface);padding:0 0 34px}
-  footer .hazard{margin-bottom:26px}
-  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;
-    font-weight:700;font-size:14px;color:var(--muted)}
-  .foot .micro{color:var(--pink)}
-  .foot a{padding:8px 4px;color:var(--green);font-family:var(--font-body);font-size:12px;font-weight:800;
-    letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
-  .foot a:hover{color:var(--pink-soft)}
-
   /* lightbox */
   dialog.viewer{border:1px solid var(--pink);background:var(--panel);color:var(--text);padding:0;
     box-shadow:0 0 50px rgba(255,101,244,.5);max-width:min(940px,calc(100vw - 32px));max-height:calc(100dvh - 40px)}
@@ -1294,15 +1284,6 @@
     <span class="marquee-group"><span>3D</span><span class="flower">✿</span><span>GRAPHICS</span><span class="flower">✿</span><span>WEB</span><span class="flower">✿</span><span>MOBILE</span><span class="flower">✿</span><span>DIGITAL ART</span><span class="flower">✿</span><span>PIXEL ART</span><span class="flower">✿</span><span>3D</span><span class="flower">✿</span><span>GRAPHICS</span><span class="flower">✿</span><span>WEB</span><span class="flower">✿</span><span>MOBILE</span><span class="flower">✿</span><span>DIGITAL ART</span><span class="flower">✿</span><span>PIXEL ART</span><span class="flower">✿</span><span>3D</span><span class="flower">✿</span><span>GRAPHICS</span><span class="flower">✿</span><span>WEB</span><span class="flower">✿</span><span>MOBILE</span><span class="flower">✿</span><span>DIGITAL ART</span><span class="flower">✿</span><span>PIXEL ART</span><span class="flower">✿</span></span>
   </div>
 </div>
-
-<footer>
-  <div class="hazard violet" aria-hidden="true"></div>
-  <div class="wrap foot">
-    <span>Jade Ferranco</span>
-    <span class="micro">3D · Graphics · Web · Mobile · Digital Art · Pixel Art</span>
-    <a href="#top">Back to top ↑</a>
-  </div>
-</footer>
 
 <dialog class="viewer" id="viewer" aria-label="Project preview">
   <div class="hazard pink" aria-hidden="true"></div>
