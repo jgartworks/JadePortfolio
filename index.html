@@ -482,9 +482,13 @@
      category label drops in from the top, the big number rises over the
      image, and the extra-info bar expands from the bottom with a bounce. */
   /* Projects + Contact use the same shared section surface (pink dot grid
-     + purple grid lines over #0A060D) and sit under the fixed scanline
-     overlay like the other sections, so every section matches. */
+     + purple grid lines over #0A060D), but the texture stays in the
+     background only: the section surface sits under the fixed scanline
+     overlay while the content wrapper is lifted above it, so no scanlines
+     cross the headings, filter chips, project cards/photos, or the white
+     contact card. */
   .projects{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--section-surface)}
+  .projects .wrap,.contact .wrap{z-index:81}
   .category-filter{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:44px;align-items:center}
   .filter-chip{cursor:pointer;display:inline-flex;align-items:center;min-height:46px;padding:9px 18px;
     background:rgba(10,6,13,.7);color:var(--muted);border:1px solid var(--line);
