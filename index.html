@@ -91,6 +91,9 @@
     font-family:var(--font-display);font-size:17px;letter-spacing:.02em;text-transform:uppercase}
   .marquee .flower{color:var(--green);font-family:var(--font-body);font-size:17px;line-height:1}
   @keyframes slide{to{transform:translateX(-50%)}}
+  /* same marquee below Contact, scrolling the opposite way */
+  .marquee-bottom .marquee-track{animation-direction:reverse}
+  .marquee-bottom:hover .marquee-track{animation-play-state:paused}
 
   /* ---------- hero : uniform dark background, quote only (no name, no face, no hands) ---------- */
   .hero{position:relative;z-index:81;overflow:hidden;color:#FFFFFF;font-family:var(--font-body);
@@ -1284,6 +1287,13 @@
   </section>
 
 </main>
+
+<div class="marquee marquee-bottom" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-group"><span>3D</span><span class="flower">✿</span><span>GRAPHICS</span><span class="flower">✿</span><span>WEB</span><span class="flower">✿</span><span>MOBILE</span><span class="flower">✿</span><span>DIGITAL ART</span><span class="flower">✿</span><span>PIXEL ART</span><span class="flower">✿</span><span>3D</span><span class="flower">✿</span><span>GRAPHICS</span><span class="flower">✿</span><span>WEB</span><span class="flower">✿</span><span>MOBILE</span><span class="flower">✿</span><span>DIGITAL ART</span><span class="flower">✿</span><span>PIXEL ART</span><span class="flower">✿</span><span>3D</span><span class="flower">✿</span><span>GRAPHICS</span><span class="flower">✿</span><span>WEB</span><span class="flower">✿</span><span>MOBILE</span><span class="flower">✿</span><span>DIGITAL ART</span><span class="flower">✿</span><span>PIXEL ART</span><span class="flower">✿</span></span>
+    <span class="marquee-group"><span>3D</span><span class="flower">✿</span><span>GRAPHICS</span><span class="flower">✿</span><span>WEB</span><span class="flower">✿</span><span>MOBILE</span><span class="flower">✿</span><span>DIGITAL ART</span><span class="flower">✿</span><span>PIXEL ART</span><span class="flower">✿</span><span>3D</span><span class="flower">✿</span><span>GRAPHICS</span><span class="flower">✿</span><span>WEB</span><span class="flower">✿</span><span>MOBILE</span><span class="flower">✿</span><span>DIGITAL ART</span><span class="flower">✿</span><span>PIXEL ART</span><span class="flower">✿</span><span>3D</span><span class="flower">✿</span><span>GRAPHICS</span><span class="flower">✿</span><span>WEB</span><span class="flower">✿</span><span>MOBILE</span><span class="flower">✿</span><span>DIGITAL ART</span><span class="flower">✿</span><span>PIXEL ART</span><span class="flower">✿</span></span>
+  </div>
+</div>
 
 <footer>
   <div class="hazard violet" aria-hidden="true"></div>
